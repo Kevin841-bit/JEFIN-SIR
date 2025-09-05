@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #0a0a0f 0%, #000 100%);
+      overflow: hidden;
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      animation: bgShift 20s infinite alternate;
+      touch-action: none;
+    }
+
+    @keyframes bgShift {
+      0% { background: radial-gradient(circle at 20% 30%, #0a0a0f, #000); }
+      50% { background: radial-gradient(circle at 80% 70%, #1a1a2e, #000); }
+      100% { background: radial-gradient(circle at 50% 50%, #0f2027, #000); }
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 7vw, 4rem);
+      background: linear-gradient(90deg, #ff00ff, #00ffff, #ffcc00, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(255,255,255,0.6);
+      animation: cinematicZoom 3s ease-out forwards;
+      transform: translateZ(200px);
+      text-align: center;
+      position: relative;
+      z-index: 20;
+      line-height: 1.3;
+      padding: 0 5vw;
+    }
+
+    @keyframes cinematicZoom {
+      from { transform: translateZ(-600px) scale(0.2); opacity: 0; }
+      to   { transform: translateZ(200px) scale(1); opacity: 1; }
+    }
+
+    .name {
+      position: absolute;
+      font-size: clamp(0.7rem, 3vw, 1.2rem);
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0,255,255,0.9);
+      opacity: 0;
+      animation: floatName 10s infinite;
+      transform-style: preserve-3d;
+      white-space: nowrap;
+    }
+
+    @keyframes floatName {
+      0%   { transform: translate3d(0,0,-400px) rotateY(0deg); opacity: 0; }
+      20%  { transform: translate3d(0,-3vh,-200px) rotateY(20deg); opacity: 1; }
+      60%  { transform: translate3d(0,-6vh,100px) rotateY(-20deg); opacity: 1; }
+      100% { transform: translate3d(0,-9vh,300px) rotateY(45deg); opacity: 0; }
+    }
+
+    .firework {
+      position: absolute;
+      width: clamp(2px, 1vw, 4px);
+      height: clamp(2px, 1vw, 4px);
+      border-radius: 50%;
+      background: yellow;
+      opacity: 0;
+      animation: explode 1.5s ease-out forwards;
+      transform-style: preserve-3d;
+    }
+    @keyframes explode {
+      0% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+      100% { opacity: 0; transform: translate3d(var(--x), var(--y), var(--z)) scale(1.3); }
+    }
+
+    .balloon {
+      position: absolute;
+      width: clamp(30px, 10vw, 60px);
+      height: clamp(40px, 15vh, 80px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--color));
+      animation: floatBalloon 12s infinite ease-in-out;
+      transform-style: preserve-3d;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 1.5px;
+      height: 30px;
+      background: #ddd;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes floatBalloon {
+      0%   { transform: translate3d(0,0,-300px) rotateY(0deg); }
+      50%  { transform: translate3d(2vw,-40vh,200px) rotateY(30deg); }
+      100% { transform: translate3d(-2vw,-80vh,400px) rotateY(-30deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 HAPPY BIRTHDAY <br> JEFFIN SIR 🎉</h1>
+
+  <script>
+    const names = [
+      "DELVIN","DEYON","SAM","RIZWAN","LEON","KEVIN","JOE",
+      "DEVAHARSHAN","JOSEPH","ISSAC","MARIA","NEHA","HANNAH",
+      "SAMEERA","KHADEEJA","JEWEL","IRENE","RICHA","AMULYA",
+      "ALEENA","HESSA","SREYA","MINNU","ELSA"
+    ];
+    const fonts = ["cursive","sans-serif","serif","monospace"];
+
+    function createNames() {
+      names.forEach((name, i) => {
+        let span = document.createElement("div");
+        span.className = "name";
+        span.textContent = name;
+        span.style.fontFamily = fonts[Math.floor(Math.random()*fonts.length)];
+        span.style.left = Math.random()*80 + "vw";
+        span.style.top = Math.random()*80 + "vh";
+        span.style.animationDelay = (i*0.4)+"s";
+        document.body.appendChild(span);
+      });
+    }
+    createNames();
+
+    // Balloons
+    const colors = ["#ff4d6d","#ffcc00","#4dff88","#66b3ff","#ff66ff","#ff944d"];
+    for(let i=0;i<5;i++){
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random()*90 + "vw";
+      balloon.style.bottom = "-10vh";
+      balloon.style.setProperty("--color", colors[i%colors.length]);
+      balloon.style.animationDelay = (i*2)+"s";
+      document.body.appendChild(balloon);
+    }
+
+    // Fireworks
+    function launchFirework(){
+      for(let i=0; i<20; i++){
+        let fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = (50 + (Math.random()*20-10))+"vw";
+        fw.style.top = (50 + (Math.random()*20-10))+"vh";
+        let angle = Math.random()*Math.PI*2;
+        let dist = 10+Math.random()*25; // smaller for mobile
+        fw.style.setProperty("--x", Math.cos(angle)*dist+"vw");
+        fw.style.setProperty("--y", Math.sin(angle)*dist+"vh");
+        fw.style.setProperty("--z", (Math.random()*400-200)+"px");
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1500);
+      }
+    }
+    setInterval(launchFirework, 3500);
+  </script>
+</body>
+</html>
